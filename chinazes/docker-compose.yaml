@@ -1,0 +1,20 @@
+services:
+  chinazes-app:
+    build:
+      context: ./metrics_test
+    container_name: chinazes-app
+    entrypoint: []
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./metrics_test/data:/app/data
+    environment:
+      - SQLITE_PATH=/app/data/chinazes.sqlite3
+      - TZ=Europe/Moscow
+    networks:
+      - monitoring_system_p5
+
+networks:
+  monitoring_system_p5:
+    external: true

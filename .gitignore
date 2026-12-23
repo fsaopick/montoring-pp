@@ -1,0 +1,5 @@
+.DS_Store
+.env
+influxdb/telegraf/telegraf.conf
+grafana/grafana/
+**/data/

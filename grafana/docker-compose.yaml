@@ -1,0 +1,43 @@
+services:
+
+  grafana:
+    image: grafana/grafana:latest
+    user: root
+    ports:
+      - 3819:3000
+    volumes:
+      - ./grafana:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning/
+    container_name: grafana
+    hostname: grafana
+    restart: always
+    environment:
+      - TZ=Europe/Moscow
+    networks:
+      - monitoring_system_p5
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - 9174:9090
+    restart: always
+    container_name: prometheus
+    hostname: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./prometheus:/etc/prometheus/
+      - prometheus_data:/prometheus
+    environment:
+      - TZ=Europe/Moscow
+    networks:
+      - monitoring_system_p5
+
+volumes:
+  prometheus_data:
+
+networks:
+  monitoring_system_p5:
+    external: true

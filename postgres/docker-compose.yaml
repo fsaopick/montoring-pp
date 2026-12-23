@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  postgres:
+    image: postgres:17          
+    container_name: postgres
+    hostname: postgres
+    restart: always
+    ports:
+      - "5433:5432"            
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=chinazes
+      - TZ=Europe/Moscow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+    networks:
+      - monitoring_system_p5
+
+volumes:
+  postgres_data:
+
+networks:
+  monitoring_system_p5:
+    external: true
